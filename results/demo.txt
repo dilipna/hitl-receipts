@@ -1,0 +1,15 @@
+langchain 1.6.0, langgraph 1.3.2: real HumanInTheLoopMiddleware, per_call mode
+
+* reviewer REJECTS delete; `when` flips on resume
+    stock : delete_rows(orders)
+    fixed : nothing ran   [sticky_when]
+* reviewer edits MCP-style tool to amount=5000 (max 100)
+    stock : transfer(5000)
+    fixed : nothing ran   [RawSchemaEditGuard]
+* audit-log middleware listed before HITL
+    stock : audit_log_write(delete_rows), audit_log_write(delete_rows), delete_rows(orders)
+    fixed : audit_log_write(delete_rows), delete_rows(orders)   [listed after HITL]
+
+* receipts after one edited and one approved call (hash-chained, verified):
+    delete_rows edited=False proposed=f60b5c3e executed=f60b5c3e hash=2c255ba3
+    send_email  edited=True  proposed=6d97165b executed=9bad7411 hash=a4bbf1db

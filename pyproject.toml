@@ -1,0 +1,12 @@
+[project]
+name = "hitl-receipts"
+version = "0.1.0"
+description = "Approval receipts and guards for LangChain's HumanInTheLoopMiddleware"
+requires-python = ">=3.11"
+dependencies = ["langchain>=1.4.6", "langgraph>=1.2", "jsonschema>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["hitl_receipts"]
